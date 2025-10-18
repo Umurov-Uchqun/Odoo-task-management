@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+         <record id="group_management_task" model="ir.module.category">
+             <field name="name">Task</field>
+             <field name="parent_id" ref="base.module_category_administration"/>
+        </record>
+         <record id="group_management_developer" model="ir.module.category">
+             <field name="name">Developer</field>
+             <field name="category_id" ref="group_management_task"/>
+        </record>
+         <record id="group_management_team_lead" model="ir.module.category">
+             <field name="name">Team Lead</field>
+             <field name="implied_ids" eval="[(4, ref('group_management_developer'))]"/>
+             <field name="category_id" ref="group_management_task"/>
+        </record>
+         <record id="group_management_ceo" model="ir.module.category">
+             <field name="name">CEO</field>
+             <field name="implied_ids" eval="[(4, ref('group_management_team_lead'))]"/>
+             <field name="category_id" ref="group_management_task"/>
+        </record>
+    </data>
+</odoo>

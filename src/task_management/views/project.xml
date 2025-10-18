@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="task_management_project.list">
+            <field name="name">tasks_project.list</field>
+            <field name="model">tasks.project</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="tasks"/>
+                    <field name="responsible_user"/>
+                </list>
+            </field>
+        </record>
+        <record model="ir.ui.view" id="task_management_project.form">
+            <field name="name">tasks_project.form</field>
+            <field name="model">tasks.project</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <field name="name"/>
+                        <field name="tasks"/>
+                        <field name="responsible_user"/>
+                    </group>
+                </form>
+            </field>
+        </record>
+        <record model="ir.actions.act_window" id="tasks_project.action">
+            <field name="name">Project</field>
+            <field name="res_model">tasks.project</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        <menuitem id="project_menu" action="tasks_project_action" name="Project"/>
+    </data>
+</odoo>
